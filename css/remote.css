@@ -1,0 +1,24 @@
+/* Painel da tecla S e aviso de celular conectado (só na tela, nunca no PDF). */
+#rc-panel{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;
+  background:rgba(10,18,36,.82);backdrop-filter:blur(4px);font-family:Inter,system-ui,sans-serif}
+#rc-panel.on{display:flex}
+#rc-panel .rc-box{display:flex;gap:40px;align-items:center;background:#F7F6F2;color:#14213D;border-radius:22px;
+  padding:40px 44px;max-width:min(1100px,92vw);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+#rc-panel .rc-qr{width:min(340px,38vh);flex:none;background:#fff;border-radius:14px;padding:10px}
+#rc-panel .rc-qr svg{display:block;width:100%;height:auto}
+#rc-panel h3{font-family:'Space Grotesk',Inter,sans-serif;font-size:30px;margin:0 0 12px}
+#rc-panel p{font-size:18px;line-height:1.45;margin:0 0 12px;color:#4A5568}
+#rc-panel .rc-url{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;word-break:break-all;color:#2F6FDE}
+#rc-panel .rc-code b{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:22px;letter-spacing:.12em;color:#14213D}
+#rc-panel .rc-st{font-size:15px}
+#rc-panel .ok{color:#1E9E6A}#rc-panel .wait{color:#E0662F}
+#rc-panel .rc-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+#rc-panel button{font:600 15px Inter,system-ui,sans-serif;border:1.5px solid #BFCBE0;background:#fff;color:#14213D;
+  border-radius:10px;padding:10px 14px;cursor:pointer}
+#rc-panel button:hover{border-color:#2F6FDE}
+#rc-panel button.pri{background:#14213D;color:#fff;border-color:#14213D}
+#rc-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;z-index:9998;pointer-events:none;
+  background:rgba(20,33,61,.9);color:#fff;font:600 16px Inter,system-ui,sans-serif;padding:9px 16px;border-radius:999px;
+  transition:opacity .3s,transform .3s}
+#rc-toast.on{opacity:1;transform:translate(-50%,0)}
+@media print{#rc-panel,#rc-toast{display:none!important}}

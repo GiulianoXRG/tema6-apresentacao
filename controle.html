@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14213D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Falas · Tema 6</title>
+<style>
+@font-face{font-family:Inter;src:url(fonts/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:'Space Grotesk';src:url(fonts/space-grotesk-latin-wght-normal.woff2) format('woff2');font-weight:300 700}
+:root{--navy:#14213D;--ink:#0D1730;--gold:#E8B547;--price:#2F6FDE;--sac:#E0662F;--amer:#1E9E6A;--paper:#F7F6F2;--mist:#BFCBE0;--fs:19px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--ink);color:#EEF1F7;font-family:Inter,system-ui,sans-serif}
+body{display:flex;flex-direction:column;height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--navy);font-size:14px}
+#dot{width:10px;height:10px;border-radius:50%;background:#E0662F;flex:none;box-shadow:0 0 0 3px rgba(224,102,47,.25)}
+#dot.ok{background:#1E9E6A;box-shadow:0 0 0 3px rgba(30,158,106,.25)}
+#st{flex:1;color:var(--mist);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#timer{font:700 17px ui-monospace,Menlo,Consolas,monospace;background:rgba(255,255,255,.08);border:0;color:#fff;border-radius:8px;padding:5px 9px}
+#timer.warn{color:var(--gold)}#timer.late{color:#FF7A59}
+main{flex:1;overflow:auto;padding:14px 16px 8px}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+#who{font:700 13px 'Space Grotesk',Inter,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:999px;background:var(--gold);color:var(--navy)}
+#num{color:var(--mist);font-size:14px;margin-left:auto}
+#title{font:600 21px/1.25 'Space Grotesk',Inter,sans-serif;margin:4px 0 10px;color:#fff}
+#frags{display:flex;align-items:center;gap:6px;margin:0 0 12px;min-height:18px;color:var(--mist);font-size:13px}
+#frags i{width:12px;height:12px;border-radius:50%;border:2px solid var(--mist)}
+#frags i.on{background:var(--gold);border-color:var(--gold)}
+#notes{font-size:var(--fs);line-height:1.5}
+#notes p{margin:0 0 .75em}#notes strong{color:var(--gold)}
+#notes em{display:block;font-style:normal;font-size:.8em;color:var(--mist);background:rgba(255,255,255,.05);border-left:3px solid var(--gold);padding:8px 10px;border-radius:6px}
+#rates{display:none;gap:6px;margin:6px 0 12px}#rates.on{display:flex}
+#rates button{flex:1;font:700 15px Inter,sans-serif;border:1.5px solid var(--mist);background:transparent;color:#fff;border-radius:10px;padding:10px 0}
+#rates button.on{background:var(--price);border-color:var(--price)}
+#next{color:var(--mist);font-size:14px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px;margin-top:6px}
+#next b{color:#fff;font-weight:600}
+.tools{display:flex;gap:8px;padding:6px 16px}
+.tools button,.tools select{flex:1;font:600 14px Inter,sans-serif;background:rgba(255,255,255,.07);color:#fff;border:0;border-radius:10px;padding:10px 6px;min-width:0}
+.tools select{flex:2}
+.tools button.on{background:var(--gold);color:var(--navy)}
+footer{display:flex;gap:10px;padding:8px 12px 12px}
+footer button{border:0;border-radius:18px;font:700 22px 'Space Grotesk',Inter,sans-serif;color:#fff;padding:0;height:min(22vh,150px);touch-action:manipulation;transition:transform .08s,filter .08s}
+footer button:active{transform:scale(.97);filter:brightness(1.15)}
+#prev{flex:1;background:#2A3757}#nextb{flex:2.2;background:var(--price)}
+footer button:disabled{opacity:.35}
+#gate{position:fixed;inset:0;background:var(--ink);display:none;flex-direction:column;justify-content:center;padding:28px;gap:14px;z-index:5}
+#gate.on{display:flex}
+#gate h1{font:600 24px 'Space Grotesk',sans-serif;margin:0}#gate p{color:var(--mist);margin:0;line-height:1.45}
+#gate input{font:700 26px ui-monospace,monospace;letter-spacing:.15em;text-align:center;padding:12px;border-radius:12px;border:0}
+#gate button{font:700 18px Inter,sans-serif;padding:14px;border-radius:12px;border:0;background:var(--gold);color:var(--navy)}
+#sync{display:none;margin:0 0 10px;padding:10px 12px;border-radius:10px;background:rgba(232,181,71,.12);color:var(--gold);font-size:14px;line-height:1.4}
+#sync.on{display:block}
+#sync button{margin-top:8px;font:600 14px Inter,sans-serif;border:0;border-radius:8px;padding:8px 12px;background:var(--gold);color:var(--navy)}
+</style>
+</head>
+<body>
+<header><span id="dot"></span><span id="st">Conectando…</span><button id="timer" title="Toque: iniciar/pausar · segure: zerar">00:00</button></header>
+<main>
+  <div id="sync">Ainda sem resposta da apresentação. Confira se ela está aberta e se o código é o mesmo.<br><button id="force">Controlar mesmo assim</button></div>
+  <div class="top"><span id="who">—</span><span id="num"></span></div>
+  <div id="title">Carregando…</div>
+  <div id="frags"></div>
+  <div id="rates"><button data-r="3" class="on">3%</button><button data-r="4">4%</button><button data-r="5">5%</button><button data-r="6">6%</button><button data-r="7">7%</button></div>
+  <div id="notes"></div>
+  <div id="next"></div>
+</main>
+<div class="tools"><button id="fsm" aria-label="Diminuir letra">A−</button><button id="fsp" aria-label="Aumentar letra">A+</button><select id="jump" aria-label="Ir para o slide"></select><button id="black">Tela preta</button></div>
+<footer><button id="prev" aria-label="Voltar">◀</button><button id="nextb" aria-label="Avançar">Avançar ▶</button></footer>
+<div id="gate"><h1>Controle da apresentação</h1><p>Digite o código que aparece no notebook ao apertar <b>S</b> na apresentação.</p><input id="code" maxlength="12" autocapitalize="off" autocomplete="off" spellcheck="false"><button id="go">Conectar</button></div>
+<script src="js/falas.js"></script>
+<script src="vendor/remote/mqtt.min.js"></script>
+<script src="js/relay.js"></script>
+<script src="js/controle.js"></script>
+</body>
+</html>

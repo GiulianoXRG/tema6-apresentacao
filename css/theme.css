@@ -1,0 +1,338 @@
+/* Tema 6 – tema visual dos slides (Reveal.js, 1920×1080) */
+
+/* ---------- Fontes locais ---------- */
+@font-face{font-family:'Space Grotesk';font-style:normal;font-display:swap;font-weight:300 700;
+  src:url(../fonts/space-grotesk-latin-ext-wght-normal.woff2) format('woff2-variations');
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-display:swap;font-weight:300 700;
+  src:url(../fonts/space-grotesk-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:100 900;
+  src:url(../fonts/inter-latin-ext-wght-normal.woff2) format('woff2-variations');
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:100 900;
+  src:url(../fonts/inter-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --paper:#F7F6F2; --ink:#14213D; --soft:#4A5568; --line:#D9D6CC; --card:#FFFFFF;
+  --price:#2F6FDE; --sac:#E0662F; --amer:#1E9E6A; --gold:#E8B547;
+  --navy2:#1C2C50; --navy3:#2E3F66; --mist:#BFCBE0;
+  --price-t:#E7EEFC; --sac-t:#FBEBE3; --amer-t:#E2F4EC; --gold-t:#FBF1DA;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --dur:.7s;
+  --head:'Space Grotesk','Segoe UI',Arial,sans-serif;
+  --body:'Inter','Segoe UI',Arial,sans-serif;
+}
+
+/* ---------- Base Reveal ---------- */
+.reveal-viewport{background:var(--paper)}
+.reveal{font-family:var(--body);color:var(--ink);font-size:30px;font-variant-numeric:tabular-nums}
+.reveal .slides{text-align:left}
+.reveal .slides>section{padding:0!important;width:1920px;height:1080px;top:0!important;box-sizing:border-box}
+.reveal .controls{color:var(--soft)}
+.reveal .progress{color:var(--gold);height:6px}
+.dark-ui .reveal .controls{color:var(--mist)}
+
+.s{position:absolute;inset:0;padding:84px 128px 140px;display:flex;flex-direction:column;gap:30px;box-sizing:border-box}
+.s.center{justify-content:center}
+.dark{color:var(--paper)}
+
+h1,h2,h3,.head{font-family:var(--head);margin:0;letter-spacing:-.015em;color:inherit}
+h1{font-size:92px;line-height:1.04;font-weight:700}
+h2{font-size:58px;line-height:1.1;font-weight:700;max-width:1600px}
+h3{font-size:34px;line-height:1.2;font-weight:600}
+p{margin:0;font-size:30px;line-height:1.4;color:var(--soft)}
+.dark p{color:var(--mist)}
+b,strong{font-weight:650;color:var(--ink)}
+.dark b,.dark strong{color:var(--paper)}
+
+.eyebrow{font-family:var(--head);font-size:26px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);display:flex;align-items:center;gap:16px}
+.eyebrow::before{content:"";width:44px;height:6px;border-radius:3px;background:var(--gold)}
+.dark .eyebrow{color:var(--gold)}
+.lead{font-size:30px;color:var(--soft);max-width:1600px}
+.small{font-size:25px;line-height:1.38}
+.tag{font-family:var(--head);font-size:25px;font-weight:600;color:var(--soft);letter-spacing:.01em}
+.dark .tag{color:var(--mist)}
+.big{font-family:var(--head);font-size:76px;font-weight:700;line-height:1;color:var(--ink);letter-spacing:-.02em;white-space:nowrap}
+.dark .big{color:var(--paper)}
+.c-price{color:var(--price)!important}.c-sac{color:var(--sac)!important}.c-amer{color:var(--amer)!important}.c-gold{color:var(--gold)!important}.c-ink{color:var(--ink)!important}
+.row{display:flex;gap:36px}
+.row>*{flex:1;min-width:0}
+
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:34px 36px;display:flex;flex-direction:column;gap:14px;position:relative;box-shadow:0 1px 0 rgba(20,33,61,.04),0 12px 30px -18px rgba(20,33,61,.25)}
+.card.t-price{border-top:10px solid var(--price)}.card.t-sac{border-top:10px solid var(--sac)}
+.card.t-amer{border-top:10px solid var(--amer)}.card.t-gold{border-top:10px solid var(--gold)}.card.t-ink{border-top:10px solid var(--ink)}
+.dark .card{background:var(--navy2);border-color:var(--navy3);box-shadow:none}
+
+.formula{font-family:var(--head);font-size:28px;color:var(--ink);background:#EEF1F6;border-radius:12px;padding:12px 18px;white-space:nowrap}
+
+/* ---------- Rodapé ---------- */
+.foot{position:absolute;left:128px;right:128px;bottom:44px;display:flex;align-items:center;gap:28px;font-size:24px;color:var(--soft);border-top:1.5px solid var(--line);padding-top:16px}
+.foot .src{flex:1}
+.foot .who{font-family:var(--head);font-weight:600;color:var(--ink)}
+.foot .num{font-family:var(--head);font-weight:700;color:var(--ink);min-width:86px;text-align:right}
+.dark .foot{border-color:var(--navy3);color:var(--mist)}
+.dark .foot .who,.dark .foot .num{color:var(--paper)}
+
+/* ---------- Tabelas ---------- */
+table.t{border-collapse:separate;border-spacing:0;width:100%;font-size:27px}
+table.t th{font-family:var(--head);font-size:25px;text-align:left;padding:12px 20px;color:var(--soft);border-bottom:3px solid var(--ink);font-weight:600}
+table.t td{padding:13px 20px;border-bottom:1.5px solid var(--line);color:var(--ink);transition:background-color .6s var(--ease),box-shadow .6s var(--ease)}
+table.t .num{text-align:right;white-space:nowrap}
+table.t td:first-child{border-radius:10px 0 0 10px}
+table.t td:last-child{border-radius:0 10px 10px 0}
+
+/* ---------- Fragments: entrada suave ---------- */
+.reveal .fragment{transition:opacity .6s var(--ease),transform .6s var(--ease),visibility .6s}
+.reveal .fragment.rise:not(.visible){transform:translateY(28px)}
+.reveal .fragment.slide-l:not(.visible){transform:translateX(-40px)}
+.reveal .fragment.pop:not(.visible){transform:scale(.92)}
+.trig{display:none}
+
+/* Entradas automáticas ao chegar no slide (só com animação ligada) */
+.auto{transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease);transition-delay:var(--d,0s)}
+.anim section:not(.present) .auto{opacity:0;transform:translateY(26px)}
+.anim section:not(.present) .auto.fade{transform:none}
+
+/* ======================================================
+   SLIDE 1 – CAPA
+   ====================================================== */
+#capa .s{justify-content:space-between;padding-top:120px}
+#capa h1{max-width:1450px;font-size:96px}
+#capa .rule{height:6px;width:520px;background:linear-gradient(90deg,var(--gold),var(--gold) 55%,transparent);border-radius:3px;transform-origin:left;transition:transform .9s var(--ease) .55s}
+.anim #capa:not(.present) .rule{transform:scaleX(0)}
+#capa .sub{font-size:34px;color:var(--mist);max-width:1300px}
+#capa .dots{display:flex;gap:12px;margin-left:auto}
+#capa .names{display:flex;flex-wrap:wrap;gap:14px 14px;max-width:1664px}
+#capa .names span{font-size:26px;color:var(--paper);background:var(--navy2);border:1.5px solid var(--navy3);border-radius:999px;padding:9px 22px}
+#capa .meta{font-size:26px;color:var(--mist);margin-top:18px}
+#capa .motif{position:absolute;right:128px;top:116px;width:330px;height:150px}
+#capa .motif path{fill:none;stroke-width:6;stroke-linecap:round;stroke-dasharray:1 2;stroke-dashoffset:0;transition:stroke-dashoffset 1.2s var(--ease)}
+.anim #capa:not(.present) .motif path{stroke-dashoffset:1}
+
+/* ======================================================
+   SLIDE 2 – O CASO
+   ====================================================== */
+#caso .stage{position:relative;margin-top:96px}
+#caso .card{min-height:250px}
+#caso .flow{position:absolute;left:0;top:-112px;width:1664px;height:120px;pointer-events:none;overflow:visible}
+#caso .flow path{fill:none;stroke:var(--ink);stroke-width:3;stroke-dasharray:1 2;stroke-dashoffset:1;transition:stroke-dashoffset .9s var(--ease) .15s}
+#caso .flow .head-ar{opacity:0;transition:opacity .3s 1s}
+#caso .coin{position:absolute;left:0;top:-112px;offset-path:path('M 264 100 C 330 6, 766 6, 832 100');offset-rotate:0deg;offset-distance:0%;
+  font-family:var(--head);font-weight:700;font-size:26px;color:var(--ink);background:var(--gold);border-radius:999px;padding:8px 20px;white-space:nowrap;opacity:0;
+  transition:offset-distance 1.1s var(--ease) .2s,opacity .3s .2s}
+#caso:has(.trig-flow.visible) .flow path{stroke-dashoffset:0}
+#caso:has(.trig-flow.visible) .flow .head-ar{opacity:1}
+#caso:has(.trig-flow.visible) .coin{offset-distance:52%;opacity:1}
+#caso .market{display:flex;gap:36px;align-items:stretch;border-top:1.5px solid var(--line);padding-top:26px;margin-top:6px}
+#caso .market>div{flex:1;display:flex;flex-direction:column;gap:4px}
+#caso .market .k{font-family:var(--head);font-size:46px;font-weight:700;color:var(--ink)}
+#caso .market .small{color:var(--soft)}
+
+/* ======================================================
+   SLIDE 3 – REGRAS
+   ====================================================== */
+#regras table.t td{padding:12px 20px}
+#regras tr.key td:last-child{font-weight:650}
+#regras:has(.trig-hl.visible) tr.key td{background:var(--gold-t);box-shadow:inset 0 2px 0 var(--gold),inset 0 -2px 0 var(--gold)}
+#regras:has(.trig-hl.visible) tr.key td:first-child{box-shadow:inset 6px 0 0 var(--gold),inset 0 2px 0 var(--gold),inset 0 -2px 0 var(--gold)}
+#regras .lock{display:inline-block;margin-left:12px;font-family:var(--head);font-size:22px;font-weight:700;color:var(--ink);background:var(--gold);border-radius:8px;padding:2px 12px;vertical-align:2px;font-size:24px;opacity:0;transform:scale(.6);transition:opacity .5s var(--ease) .2s,transform .5s var(--ease) .2s}
+#regras:has(.trig-hl.visible) .lock{opacity:1;transform:none}
+
+/* ======================================================
+   SLIDE 4 – PREMISSAS
+   ====================================================== */
+#premissas .card{min-height:330px}
+#premissas .eq{transition:opacity .4s var(--ease);display:flex;align-items:baseline;gap:18px;font-family:var(--head);font-size:44px;font-weight:600;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:18px;padding:22px 34px;white-space:nowrap}
+#premissas .eq .lbl{font-family:var(--body);font-size:25px;font-weight:500;color:var(--soft);margin-right:10px}
+#premissas .eq .tm{display:inline-block;transition:opacity .45s var(--ease),transform .45s var(--ease);transition-delay:calc(var(--k) * .28s + .2s)}
+#premissas:not(:has(#card-im.visible)) .eq{opacity:0}
+#premissas:not(:has(#card-im.visible)) .eq .tm{opacity:0;transform:translateY(18px)}
+#premissas .eq .res{color:var(--price);font-weight:700}
+#premissas .eq sup{font-size:.6em;vertical-align:.8em}
+
+/* ======================================================
+   SLIDE 5 – SISTEMAS
+   ====================================================== */
+#sistemas .diagram{width:1664px;height:150px;display:block}
+#sistemas .diagram .node rect{fill:var(--card);stroke:var(--ink);stroke-width:2.5}
+#sistemas .diagram text{font-family:var(--body)}
+#sistemas .diagram .arrow{fill:none;stroke:var(--ink);stroke-width:3;stroke-dasharray:1 2;stroke-dashoffset:0;transition:stroke-dashoffset .9s var(--ease) var(--d,0s)}
+.anim #sistemas:not(.present) .diagram .arrow{stroke-dashoffset:1}
+#sistemas .diagram .pay{transition:opacity .35s var(--ease),transform .35s var(--ease);transition-delay:var(--d)}
+.anim #sistemas:not(.present) .diagram .pay{opacity:0;transform:translateX(30px)}
+#sistemas .card{gap:12px;padding:28px 32px}
+#sistemas .card .top{display:flex;justify-content:space-between;align-items:baseline}
+#sistemas .card .big{font-size:52px}
+#sistemas .mini{width:100%;height:96px;display:block}
+#sistemas .mini rect{transform-box:fill-box;transform-origin:50% 100%;transition:transform .55s var(--ease);transition-delay:calc(var(--i) * 35ms + .25s)}
+#sistemas .card.fragment:not(.visible) .mini rect{transform:scaleY(0)}
+#sistemas .mini text{font-family:var(--head);font-size:24px;font-weight:700}
+
+/* ======================================================
+   SLIDE 6 – GRÁFICO
+   ====================================================== */
+#grafico svg{display:block}
+#grafico .ln{fill:none;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s var(--ease)}
+#grafico .lbl{opacity:0;transition:opacity .5s var(--ease) .8s}
+#grafico:has(.trig-l1.visible) .ln-price,#grafico:has(.trig-l2.visible) .ln-sac,#grafico:has(.trig-l3.visible) .ln-amer{stroke-dashoffset:0}
+#grafico:has(.trig-l1.visible) .lb-price,#grafico:has(.trig-l2.visible) .lb-sac,#grafico:has(.trig-l3.visible) .lb-amer{opacity:1}
+#grafico .cross,#grafico .note-amer{opacity:0;transition:opacity .6s var(--ease)}
+#grafico .cross .pt{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .5s var(--ease)}
+#grafico:has(.trig-cross.visible) .cross{opacity:1}
+#grafico:has(.trig-cross.visible) .cross .pt{transform:none}
+#grafico .spike{stroke-dasharray:1 2;stroke-dashoffset:1;transition:stroke-dashoffset .8s var(--ease)}
+#grafico:has(.trig-amer.visible) .note-amer{opacity:1}
+#grafico:has(.trig-amer.visible) .spike{stroke-dashoffset:0}
+
+/* ======================================================
+   SLIDE 7 – PONTO CENTRAL (auto-animate)
+   ====================================================== */
+.central .statement{font-family:var(--head);font-size:76px;font-weight:700;line-height:1.08;color:var(--paper);max-width:1640px;letter-spacing:-.02em}
+.central .statement .hl{color:var(--gold)}
+.central .tots{display:flex;gap:36px;margin-top:20px}
+.central .tot{flex:1;background:var(--navy2);border:2px solid var(--navy3);border-radius:22px;padding:30px 34px;display:flex;flex-direction:column;gap:16px}
+.central .tot .tag{color:var(--mist)}
+.central .tot .big{font-size:64px;color:var(--paper)}
+.central .barw{height:14px;background:var(--navy3);border-radius:7px;overflow:hidden}
+.central .barw i{display:block;height:100%;border-radius:7px}
+.central .closing{font-size:32px;color:var(--mist);max-width:1600px}
+.central .eqsign{font-family:var(--head);font-size:28px;font-weight:700;color:var(--gold)}
+
+/* ======================================================
+   SLIDE 8 – INDICADORES
+   ====================================================== */
+#indicadores table.t td{padding:12px 20px}
+#indicadores tr.r{transition:opacity .5s var(--ease),transform .5s var(--ease);transition-delay:var(--d)}
+.anim #indicadores:not(.present) tr.r{opacity:0;transform:translateY(16px)}
+#indicadores:has(.trig-leg.visible) tr.leg td{background:var(--gold-t);font-weight:650}
+#indicadores:has(.trig-leg.visible) tr.leg td:first-child{box-shadow:inset 6px 0 0 var(--gold)}
+#indicadores .sumrow{display:flex;gap:28px}
+#indicadores .sum{flex:1;display:flex;align-items:center;justify-content:center;gap:12px;font-family:var(--head);font-size:30px;font-weight:600;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px 16px;white-space:nowrap}
+#indicadores .sum .p{transition:opacity .45s var(--ease),transform .45s var(--ease);transition-delay:calc(var(--k) * .22s)}
+#indicadores .sumrow.fragment:not(.visible) .p{opacity:0;transform:translateY(14px)}
+#indicadores .sum .tot{color:var(--ink);font-weight:700;background:var(--gold);border-radius:8px;padding:2px 10px}
+#indicadores .sum .nm{font-size:24px;color:var(--soft);margin-right:4px}
+
+/* ======================================================
+   SLIDE 9 – PORTABILIDADE
+   ====================================================== */
+#portabilidade .vs{display:flex;align-items:center;gap:28px}
+#portabilidade .vs .card{flex:1}
+#portabilidade .gain{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:250px}
+#portabilidade .gain .badge{font-family:var(--head);font-size:52px;font-weight:700;color:var(--ink);background:var(--gold);border-radius:18px;padding:10px 26px}
+#portabilidade .gain .plus{font-family:var(--head);font-size:30px;font-weight:700;color:var(--ink)}
+#portabilidade .gain svg{width:200px;height:30px}
+#portabilidade .meter{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:26px 36px 22px}
+#portabilidade .meter .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+#portabilidade .track{position:relative;height:118px}
+#portabilidade .track .bg{position:absolute;left:0;right:0;top:34px;height:34px;border-radius:10px;background:#EEF1F6}
+#portabilidade .track .legal{position:absolute;left:0;top:34px;height:34px;border-radius:10px 0 0 10px;background:repeating-linear-gradient(135deg,var(--gold-t) 0 14px,#F4E3B6 14px 28px);border-right:3px solid var(--ink);width:calc(10/12*100%);transform-origin:left;transition:transform .9s var(--ease) .1s}
+#portabilidade .meter.fragment:not(.visible) .legal{transform:scaleX(0)}
+#portabilidade .track .lim{position:absolute;top:0;font-family:var(--head);font-size:24px;font-weight:600;color:var(--ink);transform:translateX(-100%);padding-right:10px;white-space:nowrap}
+#portabilidade .track .eqm{position:absolute;top:20px;width:6px;height:62px;border-radius:3px;background:var(--sac);transform:translateX(-50%);transition:opacity .4s var(--ease) 1s,transform .4s var(--ease) 1s}
+#portabilidade .meter.fragment:not(.visible) .eqm{opacity:0;transform:translate(-50%,-20px)}
+#portabilidade .track .eql{position:absolute;top:0;font-family:var(--head);font-size:24px;font-weight:700;color:var(--ink);white-space:nowrap;transform:translateX(-50%);transition:opacity .4s var(--ease) 1.1s}
+#portabilidade .meter.fragment:not(.visible) .eql{opacity:0}
+#portabilidade .ticks{position:absolute;left:0;right:0;top:80px;height:30px;font-size:24px;color:var(--soft)}
+#portabilidade .ticks span{position:absolute;transform:translateX(-50%)}
+
+/* ======================================================
+   SLIDE 10 – JUROS
+   ====================================================== */
+#juros .grid{display:flex;flex-direction:column;gap:22px}
+#juros .jr{display:grid;grid-template-columns:270px 1fr 400px;align-items:center;gap:24px}
+#juros .jr .nm{font-family:var(--head);font-size:36px;font-weight:700;color:var(--ink);line-height:1.1}
+#juros .jr .nm small{display:block;font-family:var(--body);font-size:24px;font-weight:500;color:var(--soft);margin-top:4px}
+#juros .track{position:relative;height:66px;background:#EEF1F6;border-radius:12px}
+#juros .zero{position:absolute;top:-10px;bottom:-10px;width:3px;background:var(--ink);border-radius:2px}
+#juros .bar{position:absolute;top:8px;bottom:8px;border-radius:8px;transition:left .8s var(--ease),width .8s var(--ease);transition-delay:var(--d,0s)}
+.anim #juros:not(.present) .bar{width:0!important;left:var(--z)!important}
+#juros .val{display:flex;flex-direction:column;gap:2px}
+#juros .val .pct{font-family:var(--head);font-size:46px;font-weight:700;color:var(--ink);line-height:1}
+#juros .val .vp{font-size:24px;color:var(--soft)}
+#juros .sim{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#juros .sim .lbl{font-size:26px;color:var(--soft);margin-right:6px}
+#juros .sim button{font-family:var(--head);font-size:26px;font-weight:700;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 20px;cursor:pointer;transition:background .3s,border-color .3s,color .3s}
+#juros .sim button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+#juros .sim button:hover{border-color:var(--ink)}
+#juros .sim .base{font-size:24px;color:var(--soft)}
+
+/* ======================================================
+   SLIDE 11 – LONGEVIDADE
+   ====================================================== */
+#longevidade svg{display:block}
+#longevidade .sb{transform-box:fill-box;transform-origin:50% 100%;transition:transform .65s var(--ease),fill .6s var(--ease);transition-delay:calc(var(--i) * .1s + .15s)}
+.anim #longevidade:not(.present) .sb{transform:scaleY(0)}
+#longevidade .sb.k80{fill:var(--mist)}
+#longevidade.present .sb.k80,.reveal-print #longevidade .sb.k80,.reduced #longevidade .sb.k80{fill:var(--gold);transition-delay:calc(var(--i) * .1s + .15s),1.25s}
+#longevidade .pl{transition:opacity .4s var(--ease);transition-delay:calc(var(--i) * .1s + .5s)}
+.anim #longevidade:not(.present) .pl{opacity:0}
+#longevidade .endline{transition:opacity .5s 1.3s}
+.anim #longevidade:not(.present) .endline{opacity:0}
+#longevidade .card .big{font-size:58px}
+#longevidade .card{padding:26px 34px}
+
+/* ======================================================
+   SLIDE 12 – RECOMENDAÇÃO
+   ====================================================== */
+#recomendacao .list{display:flex;flex-direction:column;gap:14px}
+#recomendacao .rec{display:grid;grid-template-columns:330px 1fr 640px;gap:28px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 22px}
+#recomendacao .rec.top{border-color:var(--price);box-shadow:inset 8px 0 0 var(--price)}
+#recomendacao .badge{display:flex;align-items:center;gap:14px;font-family:var(--head);font-size:27px;font-weight:700;border-radius:12px;padding:10px 16px;color:#fff}
+#recomendacao .badge svg{width:52px;height:34px;flex:none}
+#recomendacao .b-price{background:var(--price)}#recomendacao .b-sac{background:var(--sac)}#recomendacao .b-amer{background:var(--amer)}
+#recomendacao .b-car{background:var(--price-t);color:var(--ink);border:2px dashed var(--price)}
+#recomendacao .b-vit{background:var(--gold);color:var(--ink)}
+#recomendacao .perfil{font-size:28px;color:var(--ink);line-height:1.3}
+#recomendacao .pq{font-size:26px;color:var(--soft);line-height:1.3}
+#recomendacao .mh{display:flex;align-items:center;gap:20px;font-size:30px;color:var(--ink);background:var(--gold-t);border:2px solid var(--gold);border-radius:18px;padding:18px 26px}
+#recomendacao .mh b{font-family:var(--head)}
+
+/* ======================================================
+   SLIDE 13 – CONCLUSÃO
+   ====================================================== */
+#conclusao .statement .hl{background:linear-gradient(var(--gold),var(--gold)) no-repeat 0 100%/100% 8px;padding-bottom:4px;transition:background-size .9s var(--ease) .5s}
+.anim #conclusao:not(.present) .statement .hl{background-size:0 8px}
+#conclusao .card h3{color:var(--paper)}
+#conclusao .card .small{color:var(--mist)}
+#conclusao .card .ic{width:56px;height:6px;border-radius:3px}
+#conclusao .thanks{font-family:var(--head);font-size:64px;font-weight:700;color:var(--paper);display:flex;align-items:center;gap:22px}
+#conclusao .thanks span{color:var(--gold)}
+
+/* ======================================================
+   APÊNDICES
+   ====================================================== */
+.apx .eyebrow::before{background:var(--soft)}
+.apx table.t{font-size:26px}
+.apx td.neg{color:#9B2C2C}
+.apx td.pos{color:#22543D}
+
+/* ---------- Movimento reduzido e impressão ---------- */
+@media (prefers-reduced-motion: reduce) and (max-width: 0px){
+  *,*::before,*::after{transition-duration:0s!important;transition-delay:0s!important;animation:none!important}
+}
+.reveal-print *,.reveal-print *::before,.reveal-print *::after{transition:none!important;animation:none!important}
+.reveal-print .reveal .slides>section{top:0!important}
+
+/* ---------- Ajustes pós-revisão visual ---------- */
+h1,h2,.statement{text-wrap:balance}
+table.t td{line-height:1.3}
+.reveal sub,.reveal sup{font-size:.62em;line-height:0;position:relative;vertical-align:baseline}
+.reveal sup{top:-.55em}.reveal sub{bottom:-.25em}
+#capa .motif{top:auto;bottom:330px;width:360px;height:160px}
+#indicadores .sum{flex-direction:column;gap:6px;padding:14px 16px}
+#indicadores .sum .nm{font-family:var(--head);font-size:25px;font-weight:700;margin:0}
+#indicadores .sum .eqn{display:flex;gap:12px;align-items:center}
+#portabilidade .ticks span{white-space:nowrap}
+#juros .grid{gap:30px}
+#juros .track{height:84px}
+#juros .bar{top:10px;bottom:10px}
+#juros .jr .nm{font-size:40px}
+#juros .val .pct{font-size:56px}
+#juros .val .vp{font-size:25px}
+#recomendacao .rec{grid-template-columns:310px 1fr 600px}
+/* Impressão (?print-pdf): cada seção ocupa a página inteira */
+.reveal-print .reveal .slides .pdf-page>section{height:1080px!important;min-height:1080px!important;width:1920px!important;left:0!important;top:0!important}
+.s>svg,.s>table,.s>.row{flex:none}

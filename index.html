@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Tema 6 – Portabilidade com amortização do saldo: Price, SAC ou Americano?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="vendor/reveal/reset.css">
+<link rel="stylesheet" href="vendor/reveal/reveal.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/remote.css">
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- ============ 1. CAPA ============ -->
+<section id="capa" class="dark" data-background-color="#14213D" data-state="dark-ui">
+<div class="s">
+  <svg class="motif auto fade" viewBox="0 0 330 150" aria-hidden="true">
+    <path pathLength="1" d="M10 70 H320" stroke="#2F6FDE"/>
+    <path pathLength="1" d="M10 22 L320 112" stroke="#E0662F"/>
+    <path pathLength="1" d="M10 118 H300 V8" stroke="#1E9E6A"/>
+  </svg>
+  <div style="display:flex;flex-direction:column;gap:30px">
+    <p class="eyebrow auto" style="--d:.05s">DDA0003 · Matemática Financeira para Ciências Atuariais · Unidade 3 · Tema 6</p>
+    <h1 class="auto" style="--d:.2s">Portabilidade com amortização do saldo: <span class="c-gold">Price, SAC ou Americano?</span></h1>
+    <div class="rule"></div>
+    <p class="sub auto" style="--d:.45s">Avaliação atuarial de uma proposta real de mercado, com um caso simulado</p>
+  </div>
+  <div>
+    <div class="names">
+      <span class="auto" style="--d:.8s">Giuliano Marques de Carvalho</span>
+      <span class="auto" style="--d:.95s">Gabriel Eduardo Tomaz da Silva</span>
+      <span class="auto" style="--d:1.1s">Arthur Monteiro Franca</span>
+      <span class="auto" style="--d:1.25s">Pedro Renzo de Lima Monteiro</span>
+      <span class="auto" style="--d:1.4s">Patrick dos Santos Alves Bonfim</span>
+    </div>
+    <p class="meta auto fade" style="--d:1.6s">Prof. Herick Cidarta G. Oliveira · UFRN · 2 de dezembro de 2026</p>
+  </div>
+</div>
+<aside class="notes"><p><strong>GIULIANO</strong> (abertura, ~30 s)</p><p>Boa noite. Nosso tema é o 6: avaliar uma proposta de portabilidade em que o saldo portado é devolvido ao participante por um sistema de amortização. A pergunta que vamos responder é: vale a pena portar e, se valer, qual sistema escolher?</p></aside>
+</section>
+
+<!-- ============ 2. O CASO ============ -->
+<section id="caso" data-background-color="#F7F6F2">
+<div class="s">
+  <p class="eyebrow">O caso</p>
+  <h2>Maria Helena, 60 anos, R$&nbsp;600&nbsp;mil num VGBL caro</h2>
+  <div class="stage">
+    <svg class="flow" viewBox="0 0 1664 120" aria-hidden="true">
+      <path pathLength="1" d="M 264 100 C 330 6, 766 6, 832 100"/>
+      <path class="head-ar" d="M 818 84 L 834 104 L 842 80" fill="none" stroke="#14213D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="coin">R$&nbsp;600&nbsp;mil</div>
+    <div class="row">
+      <div class="card t-gold fragment rise">
+        <p class="tag">Hoje · Seguradora Origem</p>
+        <p class="big"><span class="count" data-to="2" data-dec="1" data-suffix="% a.a.">2,0% a.a.</span></p>
+        <p class="small">de custo embutido na oferta de renda: taxa garantida de <b>3,6% a.a.</b> reais.</p>
+      </div>
+      <div class="card t-price fragment rise">
+        <p class="tag">Proposta · Seguradora Destino</p>
+        <p class="big c-price"><span class="count" data-to="0.6" data-dec="1" data-suffix="% a.a.">0,6% a.a.</span></p>
+        <p class="small">de custo, sem carregamento na entrada: taxa garantida de <b>5,0% a.a.</b> reais.</p>
+      </div>
+      <div class="card t-amer fragment rise trig-flow">
+        <p class="tag">A oferta</p>
+        <p class="big c-amer">20 anos</p>
+        <p class="small">de renda mensal, amortizando o saldo portado por <b>Price</b>, <b>SAC</b> ou <b>Sistema Americano</b>.</p>
+      </div>
+    </div>
+  </div>
+  <div class="market fragment rise">
+    <div><span class="k">R$&nbsp;1,9 trilhão</span><span class="small">em previdência aberta</span></div>
+    <div><span class="k">13,7 milhões</span><span class="small">de planos</span></div>
+    <div><span class="k">90%</span><span class="small">dos aportes vão para o VGBL</span></div>
+  </div>
+  <footer class="foot"><span class="src">Participante e seguradoras fictícias; parâmetros reais. Mercado: FenaPrevi, ago/2026. Planilha, aba Portabilidade.</span><span class="who">Giuliano</span><span class="num">02 / 13</span></footer>
+</div>
+<aside class="notes"><p><strong>GIULIANO</strong> (~1 min)</p><p>Criamos uma participante fictícia, a Maria Helena, professora aposentada aqui de Natal. Ela tem 600&nbsp;mil num VGBL. A seguradora dela oferece uma renda com taxa garantida de 3,6% ao ano, porque embute 2% de custo. Uma concorrente embute só 0,6%, garante 5% ao ano e propõe três formas de devolver esse saldo em 20 anos. As seguradoras são fictícias para não atribuir condições inventadas a empresas reais, mas todos os parâmetros de mercado e de regulação são reais. O mercado é enorme: 1,9 trilhão de reais.</p><p><em>Cliques: 1) Origem · 2) Destino · 3) A oferta (o saldo "sai" da Origem) · 4) números do mercado.</em></p></aside>
+</section>
+
+<!-- ============ 3. REGRAS ============ -->
+<section id="regras" data-background-color="#F7F6F2">
+<div class="s">
+  <p class="eyebrow">As regras do jogo</p>
+  <h2>A Circular SUSEP 699/2024 define o que pode e o que não pode</h2>
+  <table class="t">
+    <thead><tr><th style="width:250px">Artigo</th><th>O que diz</th><th style="width:560px">Efeito no caso</th></tr></thead>
+    <tbody>
+    <tr class="fragment slide-l"><td>Art. 30</td><td>Portabilidade após 60 dias de carência no VGBL</td><td>Pode portar todo o saldo</td></tr>
+    <tr class="fragment slide-l"><td>Art. 37</td><td>Receptora não cobra carregamento sobre o valor portado</td><td>Os R$&nbsp;600&nbsp;mil chegam inteiros</td></tr>
+    <tr class="fragment slide-l"><td>Art. 3º</td><td>Taxa da renda ≥ 2,5% a.a.: reversão de resultados financeiros é facultativa</td><td>5% a.a. dispensa reverter excedentes</td></tr>
+    <tr class="fragment slide-l"><td>Art. 10</td><td>Carregamento máximo de 10%</td><td>Testamos o ponto de equilíbrio</td></tr>
+    <tr class="fragment slide-l key"><td>Art. 46, XIII e XIV</td><td>Contratada a renda, não há mais portabilidade nem resgate</td><td>A escolha é irreversível<span class="lock">SEM VOLTA</span></td></tr>
+    <tr class="fragment slide-l"><td>Arts. 67 e 41</td><td>Renda de no mínimo 5 anos; diferimento de no máximo 4</td><td>20 anos; carência de 2 anos</td></tr>
+    <tr class="fragment slide-l"><td>Arts. 70 e 71</td><td>Renda financeira com taxa predefinida e renda atuarial</td><td>Price/SAC/Americano e vitalícia</td></tr>
+    </tbody>
+  </table>
+  <span class="trig fragment custom trig-hl"></span>
+  <footer class="foot"><span class="src">Fonte: Circular SUSEP nº 699, de 4 de abril de 2024.</span><span class="who">Giuliano</span><span class="num">03 / 13</span></footer>
+</div>
+<aside class="notes"><p><strong>GIULIANO</strong> (~1 min)</p><p>A norma que regula isso é a Circular SUSEP 699, citada no enunciado. Ela regulamenta a Resolução CNSP 464, que é a base do VGBL. As outras normas do enunciado tratam de risco, saúde, fundos de pensão e RPPS, então não se aplicam diretamente. Destacamos três pontos. Primeiro, a seguradora que recebe não pode cobrar carregamento. Segundo, a que perde só pode cobrar até 10%. Terceiro, e mais importante: depois que a renda é contratada, não dá para voltar atrás. Por isso a escolha do sistema de amortização importa tanto. Agora o Gabriel apresenta as premissas.</p><p><em>Cliques: 7 linhas, uma por clique; o 8º clique destaca o Art. 46 (irreversível).</em></p></aside>
+</section>
+
+<!-- ============ 4. PREMISSAS ============ -->
+<section id="premissas" data-background-color="#F7F6F2">
+<div class="s">
+  <p class="eyebrow">Premissas</p>
+  <h2>Tudo em taxa real: os valores estão em reais de hoje</h2>
+  <div class="row">
+    <div class="card t-price fragment rise">
+      <p class="tag">Taxa da renda</p>
+      <p class="big c-price"><span class="count" data-to="5" data-dec="1" data-suffix="% a.a.">5,0% a.a.</span></p>
+      <p class="small">Taxa garantida (art. 70): 5,6% de retorno esperado menos 0,6% de custo. Abaixo do IPCA + 7,4% do Tesouro, por prudência.</p>
+    </div>
+    <div class="card t-ink fragment rise" id="card-im">
+      <p class="tag">Taxa mensal equivalente</p>
+      <p class="big"><span class="count" data-to="0.4074" data-dec="4" data-suffix="%" data-dur="900" data-delay="1500">0,4074%</span></p>
+      <p class="small">Taxa equivalente, como na aula, e não 5%/12 (proporcional). Prazo de <b>240 meses</b>.</p>
+    </div>
+    <div class="card t-gold fragment rise">
+      <p class="tag">Mortalidade</p>
+      <p class="big" style="font-size:58px">BR-EMS 2021</p>
+      <p class="small">Tábua de sobrevivência feminina do mercado segurador (SUSEP/FenaPrevi), para medir longevidade e herança.</p>
+    </div>
+  </div>
+  <div class="eq" id="eq-im">
+    <span class="lbl">Como chegamos lá:</span>
+    <span class="tm" style="--k:0">i<sub>m</sub></span>
+    <span class="tm" style="--k:1">=</span>
+    <span class="tm" style="--k:2">(1 + 0,05)<sup>1/12</sup></span>
+    <span class="tm" style="--k:3">− 1</span>
+    <span class="tm" style="--k:4">=</span>
+    <span class="tm res" style="--k:5">0,4074% a.m.</span>
+  </div>
+  <p class="lead fragment rise">Selic em <b>13,75% a.a.</b> (Copom, 4/11/2026): juro real alto deixa a renda generosa hoje, mas é um risco para quem garante a taxa por 20 anos.</p>
+  <footer class="foot"><span class="src">Planilha Tema6_Portabilidade_Amortizacao.xlsx, aba Parâmetros.</span><span class="who">Gabriel</span><span class="num">04 / 13</span></footer>
+</div>
+<aside class="notes"><p><strong>GABRIEL</strong> (~1 min)</p><p>Trabalhamos com taxa real, ou seja, acima da inflação. Assim todos os valores ficam em reais de hoje. A taxa da renda é garantida pela seguradora, como permite o artigo 70 da Circular: 5% ao ano, que é o retorno esperado de 5,6% menos 0,6% de custo. Como a taxa é garantida, o risco de juros fica com a seguradora. Usamos um valor abaixo do que o Tesouro paga hoje, cerca de 7,4% acima do IPCA, para dar margem à seguradora. Convertendo para mensal pela taxa equivalente, dá 0,4074% ao mês. Para a parte atuarial usamos a tábua BR-EMS 2021 feminina.</p><p><em>Cliques: 1) 5,0% · 2) taxa mensal + fórmula montando · 3) tábua · 4) Selic.</em></p></aside>
+</section>
+
+<!-- ============ 5. SISTEMAS ============ -->
+<section id="sistemas" data-background-color="#F7F6F2">
+<div class="s" style="gap:24px">
+  <p class="eyebrow">Os três sistemas</p>
+  <h2>O saldo portado é um empréstimo ao contrário</h2>
+  <svg class="diagram" viewBox="0 0 1664 150" aria-label="A participante entrega o saldo de R$&nbsp;600&nbsp;mil à seguradora, que devolve em prestações por 240 meses">
+    <g class="node"><rect x="2" y="25" width="380" height="100" rx="18"/>
+      <text x="192" y="68" text-anchor="middle" font-size="28" font-weight="700" fill="#14213D" font-family="Space Grotesk">Participante</text>
+      <text x="192" y="102" text-anchor="middle" font-size="24" fill="#4A5568">“credora”: entrega o saldo</text></g>
+    <g class="node"><rect x="1282" y="25" width="380" height="100" rx="18"/>
+      <text x="1472" y="68" text-anchor="middle" font-size="28" font-weight="700" fill="#14213D" font-family="Space Grotesk">Seguradora Destino</text>
+      <text x="1472" y="102" text-anchor="middle" font-size="24" fill="#4A5568">“devedora”: paga a renda</text></g>
+    <path class="arrow" pathLength="1" d="M 400 50 H 1262" style="--d:.2s"/>
+    <path d="M 1248 40 L 1264 50 L 1248 60" fill="none" stroke="#14213D" stroke-width="3" class="pay" style="--d:1s"/>
+    <text x="831" y="36" text-anchor="middle" font-size="25" font-weight="600" fill="#14213D">saldo portado: R$&nbsp;600&nbsp;mil, sem carregamento</text>
+    <path class="arrow" pathLength="1" d="M 1262 104 H 400" style="--d:.9s"/>
+    <path d="M 416 94 L 400 104 L 416 114" fill="none" stroke="#14213D" stroke-width="3" class="pay" style="--d:1.7s"/>
+    <g id="pays"></g>
+    <text x="831" y="146" text-anchor="middle" font-size="25" fill="#4A5568">volta em prestações: 240 meses a 0,4074% a.m.</text>
+  </svg>
+  <div class="row">
+    <div class="card t-price fragment rise">
+      <div class="top"><h3>Price</h3><span class="tag">prestação constante</span></div>
+      <p class="formula">PMT = PV · i / (1 − (1+i)<sup>−n</sup>)</p>
+      <svg class="mini" id="mini-price" viewBox="0 0 470 96" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <p class="big c-price">R$&nbsp;3.923,02</p>
+      <p class="small">todo mês, por 240 meses. Juros caem e a amortização cresce.</p>
+    </div>
+    <div class="card t-sac fragment rise">
+      <div class="top"><h3>SAC</h3><span class="tag">amortização constante</span></div>
+      <p class="formula">A = PV / n = R$&nbsp;2.500</p>
+      <svg class="mini" id="mini-sac" viewBox="0 0 470 96" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <p class="big c-sac">R$&nbsp;4.944,47</p>
+      <p class="small">na 1ª prestação, caindo R$&nbsp;10,19 por mês até R$&nbsp;2.510,19.</p>
+    </div>
+    <div class="card t-amer fragment rise">
+      <div class="top"><h3>Americano</h3><span class="tag">só juros</span></div>
+      <p class="formula">J = PV · i (juros pagos)</p>
+      <svg class="mini" id="mini-amer" viewBox="0 0 470 96" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <p class="big c-amer">R$&nbsp;2.444,47</p>
+      <p class="small">só de juros, e os R$&nbsp;600&nbsp;mil voltam inteiros no mês 240 (aos 80 anos).</p>
+    </div>
+  </div>
+  <p class="lead small" style="font-size:26px">Variantes da Aula 16 (na planilha): com 2 anos de carência e juros capitalizados, o Price paga <b>R$&nbsp;4.325,13</b> a partir dos 62.</p>
+  <footer class="foot"><span class="src">Planilha, abas Price, SAC, Americano e Variantes (formato da Aula 16).</span><span class="who">Gabriel</span><span class="num">05 / 13</span></footer>
+</div>
+<aside class="notes"><p><strong>GABRIEL</strong> (~1 min 30)</p><p>A ideia central é que o saldo portado funciona como um empréstimo ao contrário. Quem deve agora é a seguradora, e ela devolve o saldo à participante em prestações. No Price, a prestação é constante: 3.923 reais. No SAC, a amortização é constante, 2.500 reais, então a prestação começa em 4.944 e cai cerca de 10 reais por mês. No Americano, ela recebe só os juros, 2.444 reais, e no último mês recebe os 600&nbsp;mil de volta. Também fizemos as cinco variantes com carência que vimos em aula, com juros pagos e capitalizados: com dois anos de juros capitalizados, o Price sobe para 4.325 reais.</p><p><em>O diagrama anima sozinho. Cliques: Price · SAC · Americano (a mini-barra mostra o formato das parcelas, 1 barra por ano).</em></p></aside>
+</section>
+
+<!-- ============ 6. GRÁFICO ============ -->
+<section id="grafico" data-background-color="#F7F6F2">
+<div class="s">
+  <p class="eyebrow">Perfil da renda</p>
+  <h2>O SAC começa 26% acima do Price e termina um terço abaixo</h2>
+  <svg id="chart" viewBox="0 0 1664 650" width="1664" height="650" role="img" aria-label="Prestação mensal por idade: Price constante em 3.923 reais, SAC caindo de 4.944 para 2.510, Americano constante em 2.444 com devolução de 600&nbsp;mil aos 80 anos"></svg>
+  <span class="trig fragment custom trig-l1"></span>
+  <span class="trig fragment custom trig-l2"></span>
+  <span class="trig fragment custom trig-l3"></span>
+  <span class="trig fragment custom trig-cross"></span>
+  <span class="trig fragment custom trig-amer"></span>
+  <footer class="foot"><span class="src">Prestação mensal em R$ de hoje, mês a mês. Planilha, abas Price, SAC e Americano.</span><span class="who">Gabriel</span><span class="num">06 / 13</span></footer>
+</div>
+<aside class="notes"><p><strong>GABRIEL</strong> (~1 min)</p><p>Visualmente fica claro. A linha azul é o Price, constante. A laranja é o SAC, que começa bem acima e vai caindo; por volta dos 68 anos e meio ele cruza o Price e passa a pagar menos. A verde é o Americano, a menor renda mensal, porque ela não recebe nada do principal até o fim. Passo para o Arthur.</p><p><em>Cliques: 1) Price · 2) SAC · 3) Americano · 4) cruzamento aos 68,5 · 5) devolução dos R$&nbsp;600&nbsp;mil aos 80.</em></p></aside>
+</section>
+
+<!-- ============ 7a. PONTO CENTRAL (totais) ============ -->
+<section id="central-a" class="dark central" data-background-color="#14213D" data-state="dark-ui" data-auto-animate>
+<div class="s center" style="gap:34px">
+  <p class="eyebrow" data-id="c-eye">O ponto central</p>
+  <p class="statement" data-id="c-st">Somando as prestações, o Americano <span class="hl">parece</span> o melhor negócio</p>
+  <div class="tots">
+    <div class="tot" data-id="c-sac"><p class="tag">Total em 20 anos · SAC</p><p class="big" data-id="c-sac-n"><span class="count" data-to="894559">R$&nbsp;894.559</span></p><div class="barw" data-id="c-sac-bw"><i data-id="c-sac-b" style="width:75.4%;background:var(--sac)"></i></div></div>
+    <div class="tot" data-id="c-price"><p class="tag">Total em 20 anos · Price</p><p class="big" data-id="c-price-n"><span class="count" data-to="941525">R$&nbsp;941.525</span></p><div class="barw" data-id="c-price-bw"><i data-id="c-price-b" style="width:79.3%;background:var(--price)"></i></div></div>
+    <div class="tot" data-id="c-amer"><p class="tag">Total em 20 anos · Americano</p><p class="big" data-id="c-amer-n"><span class="count" data-to="1186674">R$&nbsp;1.186.674</span></p><div class="barw" data-id="c-amer-bw"><i data-id="c-amer-b" style="width:100%;background:var(--amer)"></i></div></div>
+  </div>
+  <p class="closing" data-id="c-cl">Soma simples das 240 prestações, sem descontar o tempo do dinheiro.</p>
+  <footer class="foot" data-id="c-foot"><span class="src">Planilha, aba Comparativo.</span><span class="who">Arthur</span><span class="num">07 / 13</span></footer>
+</div>
+<aside class="notes"><p><strong>ARTHUR</strong> (~1 min, parte 1)</p><p>Este é o ponto mais importante do trabalho. Se a gente olhar só a soma das prestações, parece que o Americano é muito melhor: 1,19 milhão contra 895&nbsp;mil do SAC.</p><p><em>Avance: os três números se transformam em R$&nbsp;600.000.</em></p></aside>
+</section>
+
+<!-- ============ 7b. PONTO CENTRAL (VP) ============ -->
+<section id="central-b" class="dark central" data-background-color="#14213D" data-state="dark-ui" data-auto-animate>
+<div class="s center" style="gap:34px">
+  <p class="eyebrow" data-id="c-eye">O ponto central</p>
+  <p class="statement" data-id="c-st">Os três sistemas valem <span class="hl">exatamente R$&nbsp;600&nbsp;mil</span> hoje. Nenhum é mais barato.</p>
+  <div class="tots">
+    <div class="tot" data-id="c-sac"><p class="tag">VP a 5% a.a. · SAC</p><p class="big" data-id="c-sac-n"><span class="count" data-from="894559" data-to="600000" data-dur="1100" data-delay="350">R$&nbsp;600.000</span></p><div class="barw" data-id="c-sac-bw"><i data-id="c-sac-b" style="width:50.6%;background:var(--sac)"></i></div></div>
+    <div class="tot" data-id="c-price"><p class="tag">VP a 5% a.a. · Price</p><p class="big" data-id="c-price-n"><span class="count" data-from="941525" data-to="600000" data-dur="1100" data-delay="350">R$&nbsp;600.000</span></p><div class="barw" data-id="c-price-bw"><i data-id="c-price-b" style="width:50.6%;background:var(--price)"></i></div></div>
+    <div class="tot" data-id="c-amer"><p class="tag">VP a 5% a.a. · Americano</p><p class="big" data-id="c-amer-n"><span class="count" data-from="1186674" data-to="600000" data-dur="1100" data-delay="350">R$&nbsp;600.000</span></p><div class="barw" data-id="c-amer-bw"><i data-id="c-amer-b" style="width:50.6%;background:var(--amer)"></i></div></div>
+  </div>
+  <p class="closing" data-id="c-cl">Somas diferentes, mesmo valor presente a 5% a.a.: o que muda é o <b>tempo do dinheiro</b> e <b>quem carrega o risco</b>.</p>
+  <footer class="foot" data-id="c-foot"><span class="src">VP de todos os pagamentos à taxa da renda (5% a.a. real). Planilha, aba Comparativo.</span><span class="who">Arthur</span><span class="num">07 / 13</span></footer>
+</div>
+<aside class="notes"><p><strong>ARTHUR</strong> (parte 2)</p><p>Mas, descontando tudo a 5% ao ano, os três valem exatamente 600&nbsp;mil. O Americano paga mais juros porque devolve o dinheiro mais tarde, e o dinheiro fica mais tempo rendendo. Então a escolha não é de preço, é de risco e de tempo.</p></aside>
+</section>
+
+<!-- ============ 8. INDICADORES ============ -->
+<section id="indicadores" data-background-color="#F7F6F2">
+<div class="s">
+  <p class="eyebrow">Indicadores</p>
+  <h2>Americano protege a família; SAC antecipa a renda</h2>
+  <table class="t">
+    <thead><tr><th>Indicador</th><th class="num c-ink">Price</th><th class="num c-ink">SAC</th><th class="num c-ink">Americano</th></tr></thead>
+    <tbody>
+    <tr class="r" style="--d:.15s"><td>1ª prestação</td><td class="num">R$&nbsp;3.923</td><td class="num">R$&nbsp;4.944</td><td class="num">R$&nbsp;2.444</td></tr>
+    <tr class="r" style="--d:.3s"><td>Duration de Macaulay (anos)</td><td class="num">8,44</td><td class="num">7,45</td><td class="num">12,80</td></tr>
+    <tr class="r" style="--d:.45s"><td>Saldo no plano aos 70 anos</td><td class="num">R$&nbsp;371.767</td><td class="num">R$&nbsp;300.000</td><td class="num">R$&nbsp;600.000</td></tr>
+    <tr class="r" style="--d:.6s"><td>VP da renda esperada em vida (BR-EMS)</td><td class="num">R$&nbsp;564.324</td><td class="num">R$&nbsp;569.839</td><td class="num">R$&nbsp;531.828</td></tr>
+    <tr class="r leg" style="--d:.75s"><td>VP esperado do saldo deixado aos herdeiros</td><td class="num">R$&nbsp;35.676</td><td class="num">R$&nbsp;30.161</td><td class="num">R$&nbsp;68.172</td></tr>
+    </tbody>
+  </table>
+  <span class="trig fragment custom trig-leg"></span>
+  <div class="sumrow fragment">
+    <div class="sum"><span class="p nm" style="--k:0">Price</span><span class="eqn"><span class="p" style="--k:1">564.324</span><span class="p" style="--k:2">+</span><span class="p" style="--k:3">35.676</span><span class="p" style="--k:4">=</span><span class="p tot" style="--k:5">600.000</span></span></div>
+    <div class="sum"><span class="p nm" style="--k:0">SAC</span><span class="eqn"><span class="p" style="--k:1">569.839</span><span class="p" style="--k:2">+</span><span class="p" style="--k:3">30.161</span><span class="p" style="--k:4">=</span><span class="p tot" style="--k:5">600.000</span></span></div>
+    <div class="sum"><span class="p nm" style="--k:0">Americano</span><span class="eqn"><span class="p" style="--k:1">531.828</span><span class="p" style="--k:2">+</span><span class="p" style="--k:3">68.172</span><span class="p" style="--k:4">=</span><span class="p tot" style="--k:5">600.000</span></span></div>
+  </div>
+  <p class="lead fragment rise">Renda esperada + legado esperado = <b>R$&nbsp;600&nbsp;mil exatos</b> em todos: o que ela não recebe em vida, a família recebe.</p>
+  <footer class="foot"><span class="src">VP a 5% a.a. reais; mortalidade BR-EMS sb 2021 feminina. Planilha, aba Comparativo.</span><span class="who">Arthur</span><span class="num">08 / 13</span></footer>
+</div>
+<aside class="notes"><p><strong>ARTHUR</strong> (~1 min 30)</p><p>Aqui juntamos a matemática financeira com a atuarial. Na renda por prazo certo, se a participante morre, o saldo que sobrou vai para os beneficiários. Usando a tábua, calculamos o valor esperado dessa herança. O Americano deixa o maior legado esperado, 68&nbsp;mil reais, porque o saldo fica parado em 600&nbsp;mil. O SAC deixa o menor, porque devolve o saldo mais rápido. E repare: renda esperada mais herança esperada dá exatamente 600&nbsp;mil em todos os sistemas, porque quem morre no mês deixa o saldo com os juros do mês. A duration mostra o prazo médio do fluxo: 7,4 anos no SAC e 12,8 no Americano. Ela vai ser importante no risco de juros. Passo para o Pedro.</p><p><em>A tabela entra sozinha. Cliques: 1) destaca o legado · 2) as três somas · 3) frase final.</em></p></aside>
+</section>
+
+<!-- ============ 9. PORTABILIDADE ============ -->
+<section id="portabilidade" data-background-color="#F7F6F2">
+<div class="s" style="gap:26px">
+  <p class="eyebrow">Vale a pena portar?</p>
+  <h2>Portar rende R$&nbsp;430 a mais por mês</h2>
+  <div class="vs">
+    <div class="card t-ink">
+      <p class="tag">Price · ficar na Origem (3,6% a.a.)</p>
+      <p class="big">R$&nbsp;3.492,70</p>
+    </div>
+    <div class="gain fragment pop" id="f-gain">
+      <span class="badge">+12,3%</span>
+      <svg viewBox="0 0 200 30" aria-hidden="true"><path d="M4 15 H190 M178 5 L192 15 L178 25" fill="none" stroke="#14213D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="plus">+R$&nbsp;430,32/mês</span>
+    </div>
+    <div class="card t-price">
+      <p class="tag">Price · portar para o Destino (5,0% a.a.)</p>
+      <p class="big c-price"><span class="count" data-from="3492.70" data-to="3923.02" data-dec="2" data-prefix="R$ " data-frag="f-gain" data-dur="1000">R$&nbsp;3.923,02</span></p>
+    </div>
+  </div>
+  <div class="row fragment rise">
+    <div class="card"><p class="tag">Nos outros sistemas</p><p class="big" style="font-size:52px"><span class="c-sac">+15,8%</span> · <span class="c-amer">+38,0%</span></p><p class="small">SAC: 1ª de R$&nbsp;4.270,97 para R$&nbsp;4.944,47. Americano: de R$&nbsp;1.770,97 para R$&nbsp;2.444,47.</p></div>
+    <div class="card"><p class="tag">Ganho em 20 anos (Price)</p><p class="big" style="font-size:52px">R$&nbsp;103.276</p><p class="small">ou <b>R$&nbsp;65.814</b> a valor presente.</p></div>
+  </div>
+  <div class="meter fragment rise">
+    <div class="top"><p class="tag">Carregamento cobrado na saída pela Origem</p><p class="small"><b>Mesmo no máximo legal, portar compensa.</b></p></div>
+    <div class="track">
+      <div class="bg"></div>
+      <div class="legal"></div>
+      <span class="lim" style="left:calc(10/12*100%)">limite legal 10% (art. 10)</span>
+      <span class="eqm" style="left:calc(10.97/12*100%)"></span>
+      <span class="eql" style="left:calc(10.97/12*100% + 74px)">10,97%</span>
+      <div class="ticks"><span style="left:0;transform:none">0%</span><span style="left:calc(2/12*100%)">2%</span><span style="left:calc(4/12*100%)">4%</span><span style="left:calc(6/12*100%)">6%</span><span style="left:calc(8/12*100%)">8%</span><span style="left:calc(10.97/12*100%)">ponto de equilíbrio</span></div>
+    </div>
+  </div>
+  <footer class="foot"><span class="src">Planilha, aba Portabilidade. Limite de carregamento: Circular SUSEP 699, art. 10.</span><span class="who">Pedro</span><span class="num">09 / 13</span></footer>
+</div>
+<aside class="notes"><p><strong>PEDRO</strong> (~1 min 30)</p><p>Agora a pergunta do tema: a portabilidade vale a pena? Com o mesmo saldo, ficando na origem ela recebe 3.492 reais. Portando, 3.923: 430 reais a mais por mês, 12,3%. Em 20 anos são 103&nbsp;mil reais, ou 65,8&nbsp;mil a valor presente. Também calculamos o ponto de equilíbrio: a portabilidade só deixaria de compensar se a seguradora de origem cobrasse mais de 10,97% de carregamento na saída. Como a lei limita a 10%, portar compensa em qualquer cenário legal.</p><p><em>Cliques: 1) Destino sobe de 3.492,70 a 3.923,02 e aparece o +12,3% · 2) outros sistemas e ganho em 20 anos · 3) barra do carregamento.</em></p></aside>
+</section>
+
+<!-- ============ 10. JUROS ============ -->
+<section id="juros" data-background-color="#F7F6F2">
+<div class="s" style="gap:30px">
+  <p class="eyebrow">Risco de juros · visão da seguradora</p>
+  <h2>Juro real a 3%: passivo do Americano sobe 29%</h2>
+  <div class="grid" id="jgrid"></div>
+  <div class="sim">
+    <span class="lbl">Simular juro real de mercado:</span>
+    <button data-r="3" aria-pressed="true">3%</button><button data-r="4" aria-pressed="false">4%</button><button data-r="5" aria-pressed="false">5% (contratado)</button><button data-r="6" aria-pressed="false">6%</button><button data-r="7" aria-pressed="false">7%</button>
+  </div>
+  <p class="lead">Quanto maior a duration, maior o risco. A seguradora precisa casar o passivo com títulos longos (NTN-B, hoje IPCA + 7,4%).</p>
+  <footer class="foot"><span class="src">Variação do VP do passivo por R$&nbsp;600&nbsp;mil portados, em relação à taxa contratada de 5% a.a. Planilha, aba Sensibilidade.</span><span class="who">Pedro</span><span class="num">10 / 13</span></footer>
+</div>
+<aside class="notes"><p><strong>PEDRO</strong> (~1 min 30)</p><p>Agora o lado da seguradora. Ela garantiu 5% ao ano, pelo artigo 70. Se o mercado passar a pagar 3%, o valor presente do que ela deve sobe. No SAC sobe 16%, no Price 18% e no Americano 29%, um déficit de 175&nbsp;mil reais para cada 600&nbsp;mil portados. A ordem é exatamente a ordem das durations: quanto mais longo o fluxo, mais sensível aos juros. E repare que a resposta é assimétrica: no Americano, sobe 29% quando os juros caem e cai 21% quando sobem. Isso é a convexidade. Por isso a seguradora precisa de ativos longos, como as NTN-B, para casar com esse passivo. Passo para o Patrick.</p><p><em>As barras crescem sozinhas. Opcional: clique com o mouse em 7% para mostrar a queda de 20,7% do Americano (convexidade) e volte para 3%.</em></p></aside>
+</section>
+
+<!-- ============ 11. LONGEVIDADE ============ -->
+<section id="longevidade" data-background-color="#F7F6F2">
+<div class="s" style="gap:24px">
+  <p class="eyebrow">Risco de longevidade · visão da participante</p>
+  <h2>80% de chance de viver além da renda</h2>
+  <svg id="surv" viewBox="0 0 1664 420" width="1664" height="420" role="img" aria-label="Probabilidade de estar viva, BR-EMS 2021 feminina: 93,9% aos 70, 88,2% aos 75, 79,7% aos 80, 67,5% aos 85, 51,3% aos 90, 32,3% aos 95, 14,5% aos 100"></svg>
+  <div class="row">
+    <div class="card t-price fragment rise"><p class="tag">Price, 20 anos</p><p class="big c-price">R$&nbsp;3.923,02</p><p class="small">por mês, até os 80 anos. Se ela morrer antes, o saldo vai aos herdeiros.</p></div>
+    <div class="card t-gold fragment rise"><p class="tag">Renda vitalícia (art. 71)</p><p class="big">R$&nbsp;3.405,32</p><p class="small">até a morte. Mesmo valor atuarial do Price: troca a herança por renda após os 80. Com q<sub>x</sub> × 0,9: R$&nbsp;3.350,52; × 1,1: R$&nbsp;3.458,13.</p></div>
+  </div>
+  <footer class="foot"><span class="src">Probabilidade de estar viva, partindo dos 60 anos. Tábua BR-EMS sb 2021 feminina. Planilha, aba Longevidade.</span><span class="who">Patrick</span><span class="num">11 / 13</span></footer>
+</div>
+<aside class="notes"><p><strong>PATRICK</strong> (~1 min 30)</p><p>Do lado da participante, o grande risco é viver mais do que a renda. A expectativa de vida dela aos 60 é de mais 29 anos, até uns 89. Pela tábua, ela tem 80% de chance de estar viva quando a renda acabar, aos 80, e 51% de chegar aos 90. A alternativa é a renda vitalícia, que a Circular chama de renda atuarial: com o mesmo saldo, ela paga 3.405 reais até a morte. É 13% menos que o Price. Como usamos a mesma tábua e a mesma taxa, os dois valem o mesmo: ela troca a herança esperada, cerca de 36&nbsp;mil, por renda garantida depois dos 80. Testamos também a tábua com mortalidade 10% maior e menor: a vitalícia fica entre 3.350 e 3.458 reais.</p><p><em>As barras crescem sozinhas e a dos 80 acende. Cliques: 1) Price · 2) Vitalícia.</em></p></aside>
+</section>
+
+<!-- ============ 12. RECOMENDAÇÃO ============ -->
+<section id="recomendacao" data-background-color="#F7F6F2">
+<div class="s" style="gap:26px">
+  <p class="eyebrow">Recomendação</p>
+  <h2>Portar, e escolher o sistema pelo perfil</h2>
+  <div class="list">
+    <div class="rec top fragment slide-l">
+      <span class="badge b-price"><svg viewBox="0 0 52 34"><g fill="#fff"><rect x="2" y="12" width="9" height="20" rx="2"/><rect x="15" y="12" width="9" height="20" rx="2"/><rect x="28" y="12" width="9" height="20" rx="2"/><rect x="41" y="12" width="9" height="20" rx="2"/></g></svg>Price</span>
+      <span class="perfil">Quer previsibilidade no orçamento <b>(caso típico)</b></span>
+      <span class="pq">R$&nbsp;3.923 constantes, corrigidos pela inflação</span>
+    </div>
+    <div class="rec fragment slide-l">
+      <span class="badge b-sac"><svg viewBox="0 0 52 34"><g fill="#fff"><rect x="2" y="2" width="9" height="30" rx="2"/><rect x="15" y="9" width="9" height="23" rx="2"/><rect x="28" y="16" width="9" height="16" rx="2"/><rect x="41" y="23" width="9" height="9" rx="2"/></g></svg>SAC</span>
+      <span class="perfil">Precisa de mais renda no início da aposentadoria</span>
+      <span class="pq">Começa em R$&nbsp;4.944; menor risco de juros</span>
+    </div>
+    <div class="rec fragment slide-l">
+      <span class="badge b-amer"><svg viewBox="0 0 52 34"><g fill="#fff"><rect x="2" y="24" width="9" height="8" rx="2"/><rect x="15" y="24" width="9" height="8" rx="2"/><rect x="28" y="24" width="9" height="8" rx="2"/><rect x="41" y="1" width="9" height="31" rx="2"/></g></svg>Americano</span>
+      <span class="perfil">Tem outra renda e quer deixar patrimônio</span>
+      <span class="pq">Preserva os R$&nbsp;600&nbsp;mil; maior herança esperada</span>
+    </div>
+    <div class="rec fragment slide-l">
+      <span class="badge b-car"><svg viewBox="0 0 52 34"><g fill="#2F6FDE"><rect x="2" y="29" width="9" height="3" rx="1.5"/><rect x="15" y="29" width="9" height="3" rx="1.5"/><rect x="28" y="10" width="9" height="22" rx="2"/><rect x="41" y="10" width="9" height="22" rx="2"/></g></svg>Price c/ carência</span>
+      <span class="perfil">Ainda trabalha por mais 2 anos</span>
+      <span class="pq">R$&nbsp;4.325 a partir dos 62 anos</span>
+    </div>
+    <div class="rec fragment slide-l">
+      <span class="badge b-vit"><svg viewBox="0 0 52 34"><path d="M26 17c-5-7-14-7-14 0s9 7 14 0 14-7 14 0-9 7-14 0z" fill="none" stroke="#14213D" stroke-width="4"/></svg>Renda vitalícia</span>
+      <span class="perfil">Teme viver muito e não tem herdeiros</span>
+      <span class="pq">R$&nbsp;3.405 até a morte</span>
+    </div>
+  </div>
+  <div class="mh fragment rise"><b>Para a Maria Helena:</b> Price, dividindo parte do saldo com uma renda vitalícia (o art. 73 permite combinar rendas).</div>
+  <footer class="foot"><span class="src">Relatório técnico, seção 7.</span><span class="who">Patrick</span><span class="num">12 / 13</span></footer>
+</div>
+<aside class="notes"><p><strong>PATRICK</strong> (~1 min 30)</p><p>Nossa recomendação é aceitar a portabilidade e escolher o sistema pelo perfil. Para quem quer previsibilidade, que é o caso típico, o Price. Para quem precisa de mais dinheiro no começo da aposentadoria, o SAC. Para quem tem outra renda e quer deixar patrimônio, o Americano. Para a Maria Helena, que é aposentada e não tem outra renda, indicamos o Price, e, para cobrir o risco de longevidade, dividir parte do saldo com uma renda vitalícia, o que a norma permite.</p><p><em>Cliques: 5 perfis, um por clique; o 6º mostra a indicação para a Maria Helena.</em></p></aside>
+</section>
+
+<!-- ============ 13. CONCLUSÃO ============ -->
+<section id="conclusao" class="dark central" data-background-color="#14213D" data-state="dark-ui">
+<div class="s center" style="gap:40px">
+  <p class="eyebrow auto">Conclusão</p>
+  <p class="statement auto" style="--d:.1s">À taxa contratada, todo sistema vale o saldo. A escolha é sobre <span class="hl">risco e tempo</span>.</p>
+  <div class="row">
+    <div class="card fragment rise"><div class="ic" style="background:var(--gold)"></div><h3>Para a participante</h3><p class="small">Quanto recebe em cada fase da vida e quanto fica para a família.</p></div>
+    <div class="card fragment rise"><div class="ic" style="background:var(--price)"></div><h3>Para a seguradora</h3><p class="small">A duration do passivo e o risco de juros que ela precisa casar com os ativos.</p></div>
+    <div class="card fragment rise"><div class="ic" style="background:var(--amer)"></div><h3>Para o mercado</h3><p class="small">Portabilidade sem custo de entrada é o que faz o participante fugir de taxas altas.</p></div>
+  </div>
+  <p class="thanks fragment rise">Obrigado! <span>Perguntas?</span></p>
+  <footer class="foot"><span class="src">Relatório técnico e planilha Tema6_Portabilidade_Amortizacao.xlsx.</span><span class="who">Patrick</span><span class="num">13 / 13</span></footer>
+</div>
+<aside class="notes"><p><strong>PATRICK</strong> (~30 s)</p><p>Concluindo: à taxa contratada, nenhum sistema é mais barato, todos valem o saldo portado. A escolha é sobre risco e tempo. Obrigado.</p>
+<p><strong>PERGUNTAS PROVÁVEIS (qualquer integrante):</strong></p>
+<ol>
+<li>Por que os três têm o mesmo VP? Porque cada prestação é descontada à mesma taxa usada para montar o cronograma; o saldo devedor é exatamente o VP das prestações que faltam.</li>
+<li>Por que 5% e não 7,4% do Tesouro? Por prudência: a seguradora garante a taxa por 20 anos e corre risco de reinvestimento; a diferença é a margem de segurança.</li>
+<li>Por que taxa equivalente e não 5%/12? Porque 5%/12 é taxa proporcional e daria uma taxa efetiva anual maior que 5%.</li>
+<li>O que é duration? O prazo médio ponderado pelo valor presente de cada pagamento; quanto maior, mais o VP muda quando os juros mudam.</li>
+<li>E o imposto de renda? A portabilidade entre VGBLs não gera IR; na fase de renda o IR do VGBL incide só sobre os rendimentos, o que não modelamos.</li>
+<li>E se ela morrer no meio do prazo? Na renda financeira por prazo certo o saldo remanescente vai aos beneficiários; é o legado esperado que calculamos.</li>
+<li>Taxa de administração numa renda garantida? Não cobramos taxa na renda: a seguradora garante uma taxa (art. 70) e embute o custo nela. 2,0% e 0,6% são esse custo, comparável às taxas de administração do mercado.</li>
+<li>O Americano com o saldo devolvido aos 80 é renda ou resgate? Os juros mensais são renda financeira como percentual do saldo (art. 68). Aos 80 termina o ciclo de renda e o saldo pode financiar um novo ciclo, por exemplo uma vitalícia; se ela morrer antes, vai aos beneficiários.</li>
+<li>Por que a soma renda + herança dá exatamente 600&nbsp;mil? Porque, se ela morre no mês k, os beneficiários recebem o saldo do início do mês com os juros do mês; o fluxo esperado total, descontado à mesma taxa, reconstitui o saldo.</li>
+<li>E a ETTJ? Usamos taxa plana por simplicidade; com a ETTJ do art. 69, cada prazo teria sua taxa. Está nas limitações.</li>
+<li>E se ela quiser deixar a renda para o cônjuge? Seria uma renda reversível, calculada com a tábua das duas vidas; fora do escopo.</li>
+<li>Por que BR-EMS e não IBGE? A BR-EMS é feita com dados do mercado segurador e é a tábua usada pelas seguradoras para quem compra seguro e previdência.</li>
+</ol>
+<p><em>Apêndices A1 (sensibilidade completa) e A2 (variantes com carência) vêm depois deste slide, para as perguntas.</em></p></aside>
+</section>
+
+<!-- ============ A1. APÊNDICE – SENSIBILIDADE ============ -->
+<section id="apx-sens" class="apx" data-background-color="#F7F6F2">
+<div class="s">
+  <p class="eyebrow">Apêndice A1 · Sensibilidade à taxa de juros</p>
+  <h2>Quanto vale o passivo de R$&nbsp;600&nbsp;mil a cada taxa real de mercado</h2>
+  <table class="t" id="tab-sens"></table>
+  <p class="lead">Duration de Macaulay: Price 8,44 · SAC 7,45 · Americano 12,80 anos. Modificada: 8,04 · 7,09 · 12,19. A queda dos juros pesa mais que a alta (convexidade).</p>
+  <footer class="foot"><span class="src">VP do passivo e variação em relação aos R$&nbsp;600&nbsp;mil. Planilha, abas Sensibilidade e Comparativo.</span><span class="who">Perguntas</span><span class="num">A1</span></footer>
+</div>
+<aside class="notes"><p><strong>APÊNDICE</strong> (só para perguntas)</p><p>Tabela completa da sensibilidade. Ler a linha de 3% e a de 7% para mostrar a assimetria: Americano +29,1% contra −20,7%.</p></aside>
+</section>
+
+<!-- ============ A2. APÊNDICE – VARIANTES ============ -->
+<section id="apx-var" class="apx" data-background-color="#F7F6F2">
+<div class="s">
+  <p class="eyebrow">Apêndice A2 · Variantes com carência (Aula 16)</p>
+  <h2>Com 24 meses de carência, todas as variantes ainda valem R$&nbsp;600&nbsp;mil</h2>
+  <table class="t" id="tab-var"></table>
+  <p class="lead">Juros capitalizados = diferimento da renda (máx. 4 anos, art. 41). O Americano capitalizado não paga renda: entra só por completude didática.</p>
+  <footer class="foot"><span class="src">Planilha, abas Variantes e Comparativo. VP à taxa da renda: R$&nbsp;600.000 em todas.</span><span class="who">Perguntas</span><span class="num">A2</span></footer>
+</div>
+<aside class="notes"><p><strong>APÊNDICE</strong> (só para perguntas)</p><p>As cinco variantes da Aula 16 aplicadas ao saldo portado, com carência de 24 meses e depois 240 meses de amortização. Destaque: Price com juros capitalizados paga R$&nbsp;4.325,13 a partir do mês 25 (aos 62 anos).</p></aside>
+</section>
+
+</div></div>
+
+<script src="vendor/reveal/reveal.js"></script>
+<script src="vendor/reveal/plugin/notes.js"></script>
+<script src="js/data.js"></script>
+<script src="js/deck.js"></script>
+<script src="vendor/remote/qrcode.js"></script>
+<script src="vendor/remote/mqtt.min.js"></script>
+<script src="js/relay.js"></script>
+<script src="js/remote.js"></script>
+</body>
+</html>
